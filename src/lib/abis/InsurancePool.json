@@ -1,0 +1,532 @@
+{
+    "abi": [
+        {
+            "inputs": [
+                {
+                    "internalType": "string",
+                    "name": "_name",
+                    "type": "string"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "_premiumRate",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "address",
+                    "name": "_priceFeed",
+                    "type": "address"
+                },
+                {
+                    "internalType": "address",
+                    "name": "_riskOracleManager",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "constructor"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "owner",
+                    "type": "address"
+                }
+            ],
+            "type": "error",
+            "name": "OwnableInvalidOwner"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                }
+            ],
+            "type": "error",
+            "name": "OwnableUnauthorizedAccount"
+        },
+        {
+            "inputs": [],
+            "type": "error",
+            "name": "ReentrancyGuardReentrantCall"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "insured",
+                    "type": "address",
+                    "indexed": true
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "amount",
+                    "type": "uint256",
+                    "indexed": false
+                }
+            ],
+            "type": "event",
+            "name": "ClaimPaid",
+            "anonymous": false
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "provider",
+                    "type": "address",
+                    "indexed": true
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "amount",
+                    "type": "uint256",
+                    "indexed": false
+                }
+            ],
+            "type": "event",
+            "name": "LiquidityAdded",
+            "anonymous": false
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "previousOwner",
+                    "type": "address",
+                    "indexed": true
+                },
+                {
+                    "internalType": "address",
+                    "name": "newOwner",
+                    "type": "address",
+                    "indexed": true
+                }
+            ],
+            "type": "event",
+            "name": "OwnershipTransferred",
+            "anonymous": false
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "insured",
+                    "type": "address",
+                    "indexed": true
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "coverageAmount",
+                    "type": "uint256",
+                    "indexed": false
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "premium",
+                    "type": "uint256",
+                    "indexed": false
+                }
+            ],
+            "type": "event",
+            "name": "PolicyPurchased",
+            "anonymous": false
+        },
+        {
+            "inputs": [],
+            "stateMutability": "payable",
+            "type": "function",
+            "name": "addLiquidity"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "_coverageAmount",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "_duration",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "calculatePremium",
+            "outputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ]
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "bytes",
+                    "name": "",
+                    "type": "bytes"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "checkUpkeep",
+            "outputs": [
+                {
+                    "internalType": "bool",
+                    "name": "upkeepNeeded",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "bytes",
+                    "name": "performData",
+                    "type": "bytes"
+                }
+            ]
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "getLatestPrice",
+            "outputs": [
+                {
+                    "internalType": "int256",
+                    "name": "",
+                    "type": "int256"
+                }
+            ]
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "jobId",
+            "outputs": [
+                {
+                    "internalType": "bytes32",
+                    "name": "",
+                    "type": "bytes32"
+                }
+            ]
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "oracleNode",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ]
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "owner",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ]
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "bytes",
+                    "name": "performData",
+                    "type": "bytes"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function",
+            "name": "performUpkeep"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "policies",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "insured",
+                    "type": "address"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "coverageAmount",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "premiumPaid",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "startTime",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "endTime",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "isActive",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "claimPaid",
+                    "type": "bool"
+                }
+            ]
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "policyHolders",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ]
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "poolName",
+            "outputs": [
+                {
+                    "internalType": "string",
+                    "name": "",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "premiumRate",
+            "outputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ]
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "bytes32",
+                    "name": "_requestId",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "_riskScore",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function",
+            "name": "processRiskResult"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "_duration",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "payable",
+            "type": "function",
+            "name": "purchasePolicy"
+        },
+        {
+            "inputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function",
+            "name": "renounceOwnership"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "_policyHolder",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function",
+            "name": "requestPolicyRiskCheck"
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "riskApiPath",
+            "outputs": [
+                {
+                    "internalType": "string",
+                    "name": "",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "riskApiUrl",
+            "outputs": [
+                {
+                    "internalType": "string",
+                    "name": "",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "riskOracleManager",
+            "outputs": [
+                {
+                    "internalType": "contract IRiskOracleManager",
+                    "name": "",
+                    "type": "address"
+                }
+            ]
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "bytes32",
+                    "name": "",
+                    "type": "bytes32"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "riskRequests",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ]
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "_node",
+                    "type": "address"
+                },
+                {
+                    "internalType": "string",
+                    "name": "_jobId",
+                    "type": "string"
+                },
+                {
+                    "internalType": "string",
+                    "name": "_url",
+                    "type": "string"
+                },
+                {
+                    "internalType": "string",
+                    "name": "_path",
+                    "type": "string"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function",
+            "name": "setOracleConfig"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "_manager",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function",
+            "name": "setRiskOracleManager"
+        },
+        {
+            "inputs": [],
+            "stateMutability": "view",
+            "type": "function",
+            "name": "totalLiquidity",
+            "outputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ]
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "newOwner",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function",
+            "name": "transferOwnership"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "_insured",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function",
+            "name": "triggerClaim"
+        }
+    ]
+}
